@@ -1,0 +1,13 @@
+post_install() {
+    # Full fingerprint, not the short key ID, to rule out a collision.
+    pacman-key --add /usr/share/cgos-keyring/cgos-repo.pub
+    pacman-key --lsign-key 26D35D62998B80D20A48DBD3821D151840825212
+
+    if ! grep -q '^\[cgos\]' /etc/pacman.conf; then
+        printf '\n[cgos]\nSigLevel = Required\nServer = https://cgos-repo.canadian-gamer.com/x86_64\nServer = https://cgos-repo-cd5cb0.gitlab.io/x86_64\n' >> /etc/pacman.conf
+    fi
+}
+
+post_upgrade() {
+    post_install
+}
